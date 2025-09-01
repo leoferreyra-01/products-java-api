@@ -1,0 +1,33 @@
+# Server Configuration
+server:
+  port: ${SERVER_PORT:3000}
+  servlet:
+    context-path: /
+
+# API Security Configuration
+meli:
+  api:
+    key: ${MELI_API_KEY:mel1-s3cr3t-k3y-2024}
+
+spring:
+  application:
+    name: meli-api
+  profiles:
+    active: dev
+
+logging:
+  level:
+    com.example.meli: DEBUG
+    org.springframework.web: INFO
+    org.springframework.security: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always 
